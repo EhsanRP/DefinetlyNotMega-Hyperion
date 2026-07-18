@@ -1,0 +1,6 @@
+@DefinitelyNotMega_HostAddress = http://localhost:5072
+
+GET {{DefinitelyNotMega_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
