@@ -1,7 +1,6 @@
 using DefinitelyNotMega.Data;
 using DefinitelyNotMega.Services;
 using DefinitelyNotMega.Startup;
-using DefinitelyNotMega.Storage;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,7 +18,7 @@ builder.Services.AddHostedService<OnStartupFileScanner>();
 builder.Services.AddHttpClient();
 builder.Services.AddHttpLogging(options => { });
 builder.Services.AddScoped<ISessionService, SessionService>();
-builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+builder.Services.AddTransient<IDownloadService, DownloadService>();
 
 var app = builder.Build();
 
