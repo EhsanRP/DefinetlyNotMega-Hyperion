@@ -1,21 +1,19 @@
-using DefinitelyNotMega.DTOs;
-using DefinitelyNotMega.DTOs.Files;
 using DefinitelyNotMega.Services;
-using DefinitelyNotMega.Storage;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DefinitelyNotMega.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class SessionController(ISessionService sessionService,IFileStorageService fileStorageService) : BaseApiController
+    public class SessionController(
+        ISessionService sessionService,
+        IDownloadService downloadService) : BaseApiController
     {
-        [HttpGet]
-        public List<FileInfo[]> InitSession()
+        
+        [HttpGet("download")]
+        public Task<FileStreamResult> DownloadFile()
         {
-            return fileStorageService.LoadFiles("H:\\Movies");
+            return downloadService.DownloadFile();
         }
     }
 }
